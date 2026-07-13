@@ -1,6 +1,5 @@
-import React from 'react'
-import { createBrowserRouter } from 'react-router-dom'
-import  from '@/components/ui/form'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { BugReportForm } from './components/Pages/Form'
 
 
 
@@ -8,15 +7,13 @@ const App = () => {
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <form/>
-
+    element: <BugReportForm/>
   }
   
 ])
   return (
-    <div>
-      
-    </div>
+     <RouterProvider router={router} />
+   
   )
 }
 

@@ -1,16 +1,16 @@
 import { z } from "zod"
 
-const formSchema = z.object({
+export const formSchema = z.object({
   name: z
     .string()
     .min(4, "Name must be at least 4 characters.")
     .max(32, "Name must be at most 32 characters."),
   stock: z
-    .number().positive("Stock must be a positive number."),
+    .coerce.number().min(0, "Stock must be at least 0."),
     solditems : z
-    .number().positive("Sold items must be a positive number."),
+    .coerce.number().min(0, "Sold items must be at least 0."),
     rating : z
-    .float32("Rating must be a float number.")
+    .coerce.number()
     .min(1, "Rating must be at least 1.")
     .max(5, "Rating must be at most 5."),
      description: z
@@ -20,3 +20,5 @@ const formSchema = z.object({
     variant : z
     .array(z.string())
 })
+
+export type FormSchemaType = z.infer<typeof formSchema>
