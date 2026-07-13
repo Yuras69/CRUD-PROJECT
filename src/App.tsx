@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { BugReportForm } from './components/Pages/Form'
+import { Toaster } from './components/ui/sonner'
 
 
 
@@ -12,8 +13,10 @@ const router = createBrowserRouter([
   
 ])
   return (
-     <RouterProvider router={router} />
-   
+    <>
+      <RouterProvider router={router} />
+      <Toaster />
+    </>
   )
 }
 

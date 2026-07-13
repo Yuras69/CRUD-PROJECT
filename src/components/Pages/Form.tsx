@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "../ui/input";
 import { formSchema, type FormSchemaType } from "../../utlis/Schema";
-
+import { Button } from "../ui/button";
 import {
   Card,
   CardHeader,
@@ -18,6 +18,8 @@ import {
   FieldError,
   FieldLabel,
 } from "../ui/field";
+
+import { toast } from "sonner"
 
 
 export function BugReportForm() {
@@ -35,6 +37,42 @@ export function BugReportForm() {
     reValidateMode: "onChange",
   });
 
+  const initialValues: FormSchemaType = {
+    name: "",
+    description: "",
+    variant: [],
+    stock: 0,
+    solditems: 0,
+    rating: 0,
+  }
+
+  const onSubmit = (data: FormSchemaType) => {
+    console.log("submit", data)
+    toast("Form submitted", {
+      description: "Your form was submitted successfully.",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          form.reset(data)
+        },
+      },
+    })
+  }
+
+  const handleDelete = () => {
+    const snapshot = form.getValues()
+    form.reset(initialValues)
+    toast("Form cleared", {
+      description: "All fields were reset.",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          form.reset(snapshot)
+        },
+      },
+    })
+  }
+
   return (
 
     <Card className="w-full sm:max-w-md">
@@ -46,7 +84,7 @@ export function BugReportForm() {
       </CardHeader>
     
       <CardContent>
-        <form>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
         <Controller
           name="name"
           control={form.control}
@@ -87,7 +125,15 @@ export function BugReportForm() {
               <FieldLabel htmlFor="form-rhf-demo-string">
                 Variant
               </FieldLabel>
-              <Input {...field} placeholder="Variant" />
+                <Input
+                  placeholder="Variant (comma separated)"
+                  value={Array.isArray(field.value) ? field.value.join(", ") : ""}
+                  onChange={(e) => {
+                    const val = e.target.value
+                    const arr = val === "" ? [] : val.split(",").map((s) => s.trim()).filter(Boolean)
+                    field.onChange(arr)
+                  }}
+                />
               {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -161,6 +207,12 @@ export function BugReportForm() {
           )
         }
         />
+        <Button type="submit" variant="default">
+          Submit
+        </Button>
+        <Button type="button" variant="destructive" onClick={handleDelete}>
+          Delete
+        </Button>
         </form>
       </CardContent>
 
