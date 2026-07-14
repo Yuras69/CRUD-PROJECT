@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { BugReportForm } from './components/Pages/Form'
 import { Toaster } from './components/ui/sonner'
 import RegisterForm from './components/Pages/Register'
+import DetailsForm from './components/Pages/Details'
 
 
 
@@ -14,6 +15,10 @@ const router = createBrowserRouter([
   {
     path: "/register",
     element: <RegisterForm/>
+  },
+  {
+    path: "/details",
+    element: <DetailsForm/>
   }
   
 ])
