@@ -19,6 +19,9 @@ export const formSchema = z.object({
     .max(100, "Description must be at most 100 characters."),
     variant : z
     .array(z.string())
+    .min  (1, "At least one variant is required.")
+    .max(10, "At most 10 variants are allowed.")
+    .nonempty("Variants are required.")
 })
 
 export type FormSchemaType = z.infer<typeof formSchema>

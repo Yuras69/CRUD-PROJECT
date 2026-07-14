@@ -50,15 +50,16 @@ export function BugReportForm() {
 
   const onSubmit = async (data: FormOutputType) => {
     console.log("submit", data)
-    const response =await axiosInstance.post("/article", data)
+    try{
+    const response =await axiosInstance.post("article", data)
     console.log(response.data)
-    try {
+    
       if (response.status === 200) {
           (response.data)
         }
       } 
       catch (error) {
-        console.error("Error fetching products:", error)
+        console.error("Error submitting form:", error)
       }
 
     toast("Form submitted", {
@@ -140,11 +141,10 @@ export function BugReportForm() {
               </FieldLabel>
                 <Input
                   placeholder="Variant (comma separated)"
-                  value={Array.isArray(field.value) ? field.value.join(", ") : ""}
+                  value={Array.isArray(field.value) ? field.value.join(", ") : field.value}
                   onChange={(e) => {
                     const val = e.target.value
-                    const arr = val === "" ? [] : val.split(",").map((s) => s.trim()).filter(Boolean)
-                    field.onChange(arr)
+                    field.onChange(val.split(",").map((item) => item.trim()))
                   }}
                 />
               {fieldState.invalid && (
