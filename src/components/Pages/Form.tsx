@@ -3,7 +3,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "../ui/input";
-import { formSchema, type FormSchemaType } from "../../utlis/Schema";
+import { formSchema, type FormOutputType, type FormSchemaType } from "../../utlis/Schema";
 import { Button } from "../ui/button";
 import {
   Card,
@@ -20,10 +20,12 @@ import {
 } from "../ui/field";
 
 import { toast } from "sonner"
+import { axiosInstance } from "../../components/Instance/axisoinstance"
+
 
 
 export function BugReportForm() {
-  const form = useForm<FormSchemaType>({
+  const form = useForm<FormSchemaType,any,FormOutputType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
@@ -46,8 +48,20 @@ export function BugReportForm() {
     rating: 0,
   }
 
-  const onSubmit = (data: FormSchemaType) => {
+  const onSubmit = async (data: FormOutputType) => {
     console.log("submit", data)
+    try{
+    const response =await axiosInstance.post("article", data)
+    console.log(response.data)
+    
+      if (response.status === 200) {
+          (response.data)
+        }
+      } 
+      catch (error) {
+        console.error("Error submitting form:", error)
+      }
+
     toast("Form submitted", {
       description: "Your form was submitted successfully.",
       action: {
@@ -127,11 +141,10 @@ export function BugReportForm() {
               </FieldLabel>
                 <Input
                   placeholder="Variant (comma separated)"
-                  value={Array.isArray(field.value) ? field.value.join(", ") : ""}
+                  value={Array.isArray(field.value) ? field.value.join(", ") : field.value}
                   onChange={(e) => {
                     const val = e.target.value
-                    const arr = val === "" ? [] : val.split(",").map((s) => s.trim()).filter(Boolean)
-                    field.onChange(arr)
+                    field.onChange(val.split(",").map((item) => item.trim()))
                   }}
                 />
               {fieldState.invalid && (
