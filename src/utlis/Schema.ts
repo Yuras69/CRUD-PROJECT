@@ -22,3 +22,4 @@ export const formSchema = z.object({
 })
 
 export type FormSchemaType = z.infer<typeof formSchema>
+export type FormOutputType = z.output<typeof formSchema>

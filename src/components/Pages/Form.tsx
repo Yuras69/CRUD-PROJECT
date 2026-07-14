@@ -3,7 +3,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "../ui/input";
-import { formSchema, type FormSchemaType } from "../../utlis/Schema";
+import { formSchema, type FormOutputType, type FormSchemaType } from "../../utlis/Schema";
 import { Button } from "../ui/button";
 import {
   Card,
@@ -20,10 +20,12 @@ import {
 } from "../ui/field";
 
 import { toast } from "sonner"
+import { axiosInstance } from "../../components/Instance/axisoinstance"
+
 
 
 export function BugReportForm() {
-  const form = useForm<FormSchemaType>({
+  const form = useForm<FormSchemaType,any,FormOutputType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
@@ -46,8 +48,19 @@ export function BugReportForm() {
     rating: 0,
   }
 
-  const onSubmit = (data: FormSchemaType) => {
+  const onSubmit = async (data: FormOutputType) => {
     console.log("submit", data)
+    const response =await axiosInstance.post("/article", data)
+    console.log(response.data)
+    try {
+      if (response.status === 200) {
+          (response.data)
+        }
+      } 
+      catch (error) {
+        console.error("Error fetching products:", error)
+      }
+
     toast("Form submitted", {
       description: "Your form was submitted successfully.",
       action: {
