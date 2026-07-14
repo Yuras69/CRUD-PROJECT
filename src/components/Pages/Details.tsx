@@ -16,7 +16,7 @@ const DetailsForm = () => {
   const [error, setError] = useState<string>();
   const { register, handleSubmit } = useForm<FormSchemaType>();
 
-  const onSubmit = async (data: { id: string }) => {
+  const onSubmit: SubmitHandler<FormSchemaType> = async (data) => {
     console.log("Get Details", data);
     try {
       const response = await axiosInstance.get(`article/${data.id}`);
@@ -24,37 +24,36 @@ const DetailsForm = () => {
 
       if (response.status === 200) {
         setArticle(response.data);
+        toast("Article details fetched successfully.");
       }
     } catch (error) {
       console.error("Error submitting form:", error);
       setError("Failed to fetch article details.");
+      toast.error("Failed to fetch article details.");
     }
   };
-    toast("Form submitted", {
-      description: "Your form was submitted successfully.",
-      action: {
-        label: "Undo",
-        },
-      })
-
   return (
     <div>
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        onSubmit({ id: "" });
-      }}>    
+      <form onSubmit={handleSubmit(onSubmit)}>    
         <Input type="text" placeholder="ID" {...register("id")} />
         <br />
         <Button type="submit">
           Get Details
         </Button>
+        {error && <p className="text-red-500">{error}</p>}
+        {article && (
+            <div key={article.id}>
+                <p>Name: {article.name}</p>
+                <p>Stock: {article.stock}</p>
+                <p>Sold Items: {article.solditems}</p>
+                <p>Rating: {article.rating}</p>
+                <p>Description: {article.description}</p>
+                <p>Variant: {article.variant.join(", ")}</p>
+            </div>  
+        )}
       </form>
     </div>
   );
 };
 
 export default DetailsForm;
-
-function register(arg0: string): import("react").JSX.IntrinsicAttributes & import("react").ClassAttributes<HTMLInputElement> & import("react").InputHTMLAttributes<HTMLInputElement> {
-    throw new Error("Function not implemented.");
-}
